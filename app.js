@@ -49,11 +49,11 @@ const PRODUCTS = [
 
 // bundles: items are product ids; price is the bundle price (the full price is calculated)
 const BUNDLES = [
-  { id: 'morning', name: 'باقة الصبح', en: 'THE MORNING SET', items: ['oddha', 'notebook'], price: 110,
+  { id: 'morning', name: 'باقة الصبح', en: 'THE MORNING SET', items: ['oddha', 'notebook'], price: 99,
     note: 'عُدّها لأول الصبح، ونوتة الجيب لباقي اليوم.' },
-  { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 320, tag: 'أحسن هدية',
+  { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 299, tag: 'أحسن هدية',
     note: 'الأربعة مع بعض، في طلب واحد. هدية كاملة لحد عايز يقلّل موبايل.' },
-  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 210,
+  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 199,
     note: 'نوتة اليوم لمهام الشغل، وسودوكو للبريك من غير موبايل.' },
 ];
 
@@ -126,7 +126,8 @@ function renderGrid() {
 }
 
 // ---------------------------------------------------------------- bundles
-const fullPrice = b => b.items.reduce((s, id) => s + PRODUCTS.find(p => p.id === id).price, 0);
+// bundles never get the launch discount; the struck price is what the items cost on their own today
+const fullPrice = b => b.items.reduce((s, id) => s + sale(PRODUCTS.find(p => p.id === id).price), 0);
 const bState = {};   // bundle id -> {color, type}
 
 function renderBundles() {
@@ -135,7 +136,7 @@ function renderBundles() {
     const items = b.items.map(id => PRODUCTS.find(p => p.id === id));
     const hasNb = b.items.includes('notebook');
     bState[b.id] = bState[b.id] || { color: 'char', type: hasNb ? 'dotted' : null };
-    const st = bState[b.id], save = fullPrice(b) - sale(b.price);
+    const st = bState[b.id], save = fullPrice(b) - b.price;
     return `<article class="bundle reveal${b.tag ? ' hot' : ''}" data-b="${b.id}">
       ${b.tag ? `<span class="tag">${b.tag}</span>` : ''}
       <div class="b-img n${items.length}">${items.map(p => `<img src="${p.front(st.color)}" alt="" loading="lazy">`).join('')}</div>
@@ -148,7 +149,7 @@ function renderBundles() {
       ${hasNb ? `<div class="opt"><b>ورق النوتة</b>${PRODUCTS[0].types.map(t =>
         `<button class="chip ${t.k === st.type ? 'on' : ''}" data-btype="${t.k}">${t.n}</button>`).join('')}</div>` : ''}
       <div class="b-foot">
-        <div><s>${money(fullPrice(b))}</s><div class="p">${money(sale(b.price))}</div></div>
+        <div><s>${money(fullPrice(b))}</s><div class="p">${money(b.price)}</div></div>
         <span class="save">وفّر ${money(save)}</span>
       </div>
       <button class="btn btn-ink full" data-badd>ضيف الباقة للسلة</button>
@@ -160,7 +161,7 @@ function renderBundles() {
     $$('[data-btype]', el).forEach(btn => btn.onclick = () => { st.type = btn.dataset.btype; renderBundles(); });
     $('[data-badd]', el).onclick = () => {
       const t = st.type ? 'النوتة ' + PRODUCTS[0].types.find(x => x.k === st.type).n + ' · ' : '';
-      addToBag({ id: 'bundle-' + b.id, color: st.color, type: st.type, qty: 1, name: b.name, price: sale(b.price),
+      addToBag({ id: 'bundle-' + b.id, color: st.color, type: st.type, qty: 1, name: b.name, price: b.price,
         variant: `${b.items.map(id => PRODUCTS.find(p => p.id === id).name).join(' + ')} · ${t}أغلفة ${COLORS[st.color].n}`,
         img: PRODUCTS.find(p => p.id === b.items[0]).front(st.color) });
       setTimeout(openBag, 250);
@@ -371,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const days = Math.ceil((LAUNCH_END - new Date()) / 864e5);
     const left = days <= 1 ? 'آخر يوم!' : days === 2 ? 'فاضل يومين' : days <= 10 ? `فاضل ${num(days)} أيام` : `فاضل ${num(days)} يوم`;
     const date = LAUNCH_END.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' });
-    $('#announceText').innerHTML = `<b>الافتتاح علينا:</b> خصم ${num(LAUNCH.pct)}٪ على كل حاجة لحد ${date}<span class="a-left"> · ${left}</span>`;
+    $('#announceText').innerHTML = `<b>الافتتاح علينا:</b> خصم ${num(LAUNCH.pct)}٪ على كل المنتجات لحد ${date}<span class="a-left"> · ${left}</span>`;
     $('#announce').dataset.wa = `أهلاً Unplug Daily 👋 عايز أحجز نسختي بخصم الافتتاح ${num(LAUNCH.pct)}٪`;
   }
   if (PREORDER || launchOn()) $('#announce').hidden = false;
