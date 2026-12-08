@@ -4,7 +4,7 @@
 const WHATSAPP = '201116417405';
 const CURRENCY = 'ج.م';
 // true while the first print run is not ready: shows the top bar + FAQ and marks orders as pre-orders
-const PREORDER = true;
+const PREORDER = false;
 // launch discount: applied to every price (products + bundles) until the end of `until`, Cairo time.
 // pct: 0 turns it off. After the date it switches itself off and the old prices come back.
 const LAUNCH = { pct: 10, until: '2026-12-31' };
@@ -14,7 +14,7 @@ const COLORS = { char: { n: 'فحمي', hex: '#1E1E1E' }, oat: { n: 'أوف وا
 // prices in EGP — edit freely
 const PRODUCTS = [
   {
-    id: 'notebook', name: 'نوتة الجيب', en: 'POCKET NOTEBOOK', tag: '٣ أنواع', price: 85,
+    id: 'notebook', name: 'نوتة الجيب', en: 'POCKET NOTEBOOK', tag: '٣ أنواع', price: 50,
     desc: 'نوتة صغيرة تتشال في الجيب. الغلاف واحد، ومن جوه تختار: منقطة، مسطرة، أو سادة. وعلى ضهرها بيت الإمام الشافعي.',
     specs: ['9 × 14 سم', '48 صفحة', 'ورق كريمي 100 جم', 'زوايا مدورة', 'غلاف مط'],
     types: [{ k: 'dotted', n: 'منقطة' }, { k: 'lined', n: 'مسطرة' }, { k: 'plain', n: 'سادة' }],
@@ -23,7 +23,7 @@ const PRODUCTS = [
     pages: (c, t) => [`img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}-last.jpg`],
   },
   {
-    id: 'oddha', name: 'عُدّها', en: 'GRATITUDE JOURNAL', tag: 'جديد', price: 95,
+    id: 'oddha', name: 'عُدّها', en: 'GRATITUDE JOURNAL', tag: 'جديد', price: 70,
     desc: 'نوتة الامتنان للصبح. كل يوم، قبل ما تفتح الموبايل، تكتب ٣ نعم تحمد ربنا عليها. ٣١ صبح، وفي الآخر سبحة تعدّ فيها نعم الشهر كله.',
     specs: ['9 × 14 سم', '36 صفحة', '31 صباح', 'ورق كريمي 100 جم'],
     dir: 'rtl', aspect: 90 / 140, thick: .045, bind: 'right',
@@ -39,7 +39,7 @@ const PRODUCTS = [
     pages: () => ['img/su-p1.jpg', 'img/su-p2.jpg', 'img/su-p3.jpg', 'img/su-p4.jpg', 'img/su-p103.jpg', 'img/su-p116.jpg'],
   },
   {
-    id: 'strip', name: 'نوتة اليوم', en: 'DAILY STRIP · 60 SHEETS', tag: 'للمكتب', price: 120,
+    id: 'strip', name: 'نوتة اليوم', en: 'DAILY STRIP · 60 SHEETS', tag: 'للمكتب', price: 80,
     desc: 'نوتة مهام طولية لليوم: التاريخ، أهم ٣ حاجات، المهام، ومساحة تكتب فيها أي فكرة. ورقة لكل يوم، تقطعها وتبدأ من جديد.',
     specs: ['9 × 21 سم', '60 ورقة', 'سلك من فوق', 'ضهر كرتون'],
     book: false, aspect: 90 / 210, thick: .09, bind: 'top',
@@ -49,11 +49,11 @@ const PRODUCTS = [
 
 // bundles: items are product ids; price is the bundle price (the full price is calculated)
 const BUNDLES = [
-  { id: 'morning', name: 'باقة الصبح', en: 'THE MORNING SET', items: ['oddha', 'notebook'], price: 165,
+  { id: 'morning', name: 'باقة الصبح', en: 'THE MORNING SET', items: ['oddha', 'notebook'], price: 110,
     note: 'عُدّها لأول الصبح، ونوتة الجيب لباقي اليوم.' },
-  { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 399, tag: 'أحسن هدية',
+  { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 320, tag: 'أحسن هدية',
     note: 'الأربعة مع بعض، في طلب واحد. هدية كاملة لحد عايز يقلّل موبايل.' },
-  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 249,
+  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 210,
     note: 'نوتة اليوم لمهام الشغل، وسودوكو للبريك من غير موبايل.' },
 ];
 
@@ -63,7 +63,7 @@ const money = n => `${n.toLocaleString('ar-EG')} ${CURRENCY}`;
 const waURL = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const LAUNCH_END = new Date(LAUNCH.until + 'T23:59:59+02:00');
 const launchOn = () => LAUNCH.pct > 0 && new Date() <= LAUNCH_END;
-const sale = n => launchOn() ? Math.round(n * (1 - LAUNCH.pct / 100) / 5) * 5 : n;   // rounded to 5
+const sale = n => launchOn() ? Math.round(n * (1 - LAUNCH.pct / 100)) : n;   // exact 10%, whole pounds
 const was = n => launchOn() ? `<s>${money(n)}</s> ` : '';
 const num = n => n.toLocaleString('ar-EG');
 const ICON_ARROW = '<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
