@@ -39,7 +39,7 @@ const PRODUCTS = [
     pages: () => ['img/su-p1.jpg', 'img/su-p2.jpg', 'img/su-p3.jpg', 'img/su-p4.jpg', 'img/su-p103.jpg', 'img/su-p116.jpg'],
   },
   {
-    id: 'strip', name: 'نوتة اليوم', en: 'DAILY STRIP · 60 SHEETS', tag: 'للمكتب', price: 80,
+    id: 'strip', name: 'تودو ليست', en: 'DAILY TO-DO · 60 SHEETS', tag: 'مهام يومك', price: 80,
     desc: 'نوتة مهام طولية لليوم: التاريخ، أهم ٣ حاجات، المهام، ومساحة تكتب فيها أي فكرة. ورقة لكل يوم، تقطعها وتبدأ من جديد.',
     specs: ['9 × 21 سم', '60 ورقة', 'سلك من فوق', 'ضهر كرتون'],
     book: false, aspect: 90 / 210, thick: .09, bind: 'top',
@@ -54,7 +54,7 @@ const BUNDLES = [
   { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 299, tag: 'أحسن هدية',
     note: 'الأربعة مع بعض، في طلب واحد. هدية كاملة لحد عايز يقلّل موبايل.' },
   { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 199,
-    note: 'نوتة اليوم لمهام الشغل، وسودوكو للبريك من غير موبايل.' },
+    note: 'التودو ليست لمهام الشغل، وسودوكو للبريك من غير موبايل.' },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
