@@ -346,7 +346,7 @@ function orderText(lines) {
   const total = lines.reduce((s, x) => s + x.price * x.qty, 0);
   return ['أهلاً Unplug Daily 👋', 'عايز أطلب:',
     ...lines.map(x => `• ${x.name} (${x.variant}) × ${x.qty} = ${x.price * x.qty} ج`),
-    `الإجمالي: ${total} ج + الشحن`, ...(launchOn() ? [`(بخصم الافتتاح ${num(LAUNCH.pct)}٪)`] : []), ...(PREORDER ? ['(حجز من أول دفعة)'] : []),
+    `الإجمالي: ${total} ج + الشحن`, ...(launchOn() ? [`(عرض الحجز المبكر ${num(LAUNCH.pct)}٪)`] : []), ...(PREORDER ? ['(حجز من أول دفعة)'] : []),
     '', 'الاسم:', 'المحافظة والعنوان:', 'رقم التليفون:', 'الدفع (كاش عند الاستلام / فودافون كاش):'].join('\n');
 }
 
@@ -372,8 +372,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const days = Math.ceil((LAUNCH_END - new Date()) / 864e5);
     const left = days <= 1 ? 'آخر يوم!' : days === 2 ? 'فاضل يومين' : days <= 10 ? `فاضل ${num(days)} أيام` : `فاضل ${num(days)} يوم`;
     const date = LAUNCH_END.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' });
-    $('#announceText').innerHTML = `<b>الافتتاح علينا:</b> خصم ${num(LAUNCH.pct)}٪ على كل المنتجات لحد ${date}<span class="a-left"> · ${left}</span>`;
-    $('#announce').dataset.wa = `أهلاً Unplug Daily 👋 عايز أحجز نسختي بخصم الافتتاح ${num(LAUNCH.pct)}٪`;
+    $('#announceText').innerHTML = `<b>عرض الحجز المبكر:</b> خصم ${num(LAUNCH.pct)}٪ على كل المنتجات لحد ${date}<span class="a-left"> · ${left}</span>`;
+    $('#announce').dataset.wa = `أهلاً Unplug Daily 👋 عايز أحجز نسختي بعرض الحجز المبكر ${num(LAUNCH.pct)}٪`;
   }
   if (PREORDER || launchOn()) $('#announce').hidden = false;
   $('#fromPrice').textContent = 'من ' + money(Math.min(...PRODUCTS.map(p => sale(p.price))));
