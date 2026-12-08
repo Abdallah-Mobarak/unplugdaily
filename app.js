@@ -1,7 +1,7 @@
 /* Unplug Daily — landing page logic */
 
 // ---- settings: change the WhatsApp number here only (international format, no +)
-const WHATSAPP = 'UnplugDaily';   // WhatsApp username (wa.me/UnplugDaily); a phone number like '2011...' also works
+const WHATSAPP = '201067169072';   // WhatsApp number, international format, no +
 const CURRENCY = 'ج.م';
 // true while the first print run is not ready: shows the top bar + FAQ and marks orders as pre-orders
 const PREORDER = false;
