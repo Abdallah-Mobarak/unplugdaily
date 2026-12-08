@@ -314,6 +314,12 @@ let stageKeys = null;
 const BAG_KEY = 'ud_bag_v1';
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch (e) { bag = []; }
+// prices may have changed since the line was added: always charge today's price, drop unknown items
+bag = bag.filter(x => {
+  const p = PRODUCTS.find(q => q.id === x.id), b = BUNDLES.find(q => "bundle-" + q.id === x.id);
+  if (p) x.price = sale(p.price); else if (b) x.price = b.price; else return false;
+  return true;
+});
 const saveBag = () => { try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (e) {} };
 
 function addToBag(line) {
