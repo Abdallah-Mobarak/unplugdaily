@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unplug Daily — اقفل الموبايل، وافتح الورقة</title>
+<meta name="description" content="Unplug Daily: نوت جيب، سودوكو، ونوتة امتنان للصبح. ورق بسيط وهادي علشان يومك يبقى ليك. توصيل لكل محافظات مصر والدفع عند الاستلام.">
+<meta property="og:title" content="Unplug Daily — Log off. Write on.">
+<meta property="og:description" content="نوت جيب، سودوكو، ونوتة امتنان للصبح. توصيل لكل مصر والدفع عند الاستلام.">
+<meta property="og:image" content="https://abdallah-mobarak.github.io/unplugdaily/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://abdallah-mobarak.github.io/unplugdaily/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1E1E">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/st-front-char.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<!-- Amiri is only used for the Shafi'i verse: load just those letters -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap&text=%20%D8%A5%D8%A7%D8%A8%D8%A9%D8%AA%D8%AB%D8%AD%D8%AF%D8%B4%D8%B5%D8%B9%D9%81%D9%82%D9%83%D9%84%D9%85%D9%87%D9%88%D9%8A%D9%8C%D9%8E%D9%8F%D9%90%D9%91%D9%92%E2%80%94" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PRE-ORDER BAR (hide: set PREORDER = false in app.js) ============ -->
+<a href="#" class="announce wa-link" id="announce" data-wa="أهلاً Unplug Daily 👋 عايز أحجز نسختي من أول دفعة" hidden>
+  <span class="pulse" aria-hidden="true"></span>
+  <span id="announceText">أول دفعة بتتطبع دلوقتي. <b>احجز نسختك</b>، وادفع لما توصلك.</span>
+</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Unplug Daily">
+      <svg class="mark" viewBox="18 0 68 89" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="word">UNPLUG<small>DAILY</small></span>
+    </a>
+    <nav class="links">
+      <a href="#products">المنتجات</a>
+      <a href="#bundles">الباقات</a>
+      <a href="#story">الحكاية</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a href="https://instagram.com/unplugdaily.paper" class="ig-btn" target="_blank" rel="noopener" aria-label="انستجرام @unplugdaily.paper">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+    </a>
+    <button class="bag-btn" id="bagBtn" aria-label="السلة">
+      <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="count" id="bagCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">LOG OFF. WRITE ON.</p>
+      <h1>اقفل الموبايل،<br><span>وافتح الورقة.</span></h1>
+      <p class="lead">ورق بسيط وهادي: نوت جيب، سودوكو، ونوتة امتنان للصبح. علشان كام دقيقة من يومك ترجع ليك، مش للإشعارات.</p>
+      <div class="cta">
+        <a href="#products" class="btn btn-ink">شوف المنتجات</a>
+        <a href="#" class="btn btn-ghost wa-link" data-wa="أهلاً Unplug Daily 👋 عايز أعرف أكتر عن المنتجات">
+          <svg viewBox="0 0 24 24"><use href="#wa"/></svg> اطلب على واتساب</a>
+      </div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>توصيل لكل محافظات مصر</li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>الدفع عند الاستلام</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span id="fromPrice">من ٨٥ ج.م</span></li>
+      </ul>
+    </div>
+    <!-- the Daily Strip is a "paper phone": its cover is a locked screen -->
+    <div class="hero-visual reveal">
+      <div class="phone-stage">
+        <img class="ps-side ps-nb" src="img/nb-front-oat.jpg" alt="" aria-hidden="true">
+        <img class="ps-side ps-od" src="img/od-front-char.jpg" alt="" aria-hidden="true">
+        <div class="ps-phone">
+          <span class="ps-wire" aria-hidden="true"></span>
+          <img src="img/st-front-char.jpg" alt="نوتة اليوم من Unplug Daily: غلافها شكل شاشة موبايل مقفولة مكتوب عليها NO SIGNAL و No notifications" fetchpriority="high">
+        </div>
+      </div>
+      <div class="float-card">
+        <span class="dot"></span>
+        <div><b>No notifications.</b><small>بس انت والورقة</small></div>
+      </div>
+      <div class="float-card fc-battery" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="12" height="5" rx="1" fill="currentColor" stroke="none"/></svg>
+        <div><b>Battery: unlimited</b><small>مش محتاجة شاحن</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in">
+  <span>NO SIGNAL</span><i></i><span>ورقة · قلم · قهوة</span><i></i><span>0% NOTIFICATIONS</span><i></i><span>اكتب بإيدك</span><i></i><span>BATTERY: UNLIMITED</span><i></i><span>عُدّها كل صبح</span><i></i>
+  <span>NO SIGNAL</span><i></i><span>ورقة · قلم · قهوة</span><i></i><span>0% NOTIFICATIONS</span><i></i><span>اكتب بإيدك</span><i></i><span>BATTERY: UNLIMITED</span><i></i><span>عُدّها كل صبح</span><i></i>
+</div></div>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">THE COLLECTION</p>
+      <h2>المنتجات</h2>
+      <p>كل منتج بلونين: فحمي وأوف وايت. دوس على أي منتج تشوفه من جوه وتقلّب صفحاته.</p>
+    </div>
+    <div class="grid-products" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ BUNDLES (edit BUNDLES in app.js) ============ -->
+<section class="sec sec-tight" id="bundles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">START HERE</p>
+      <h2>مش عارف تبدأ بإيه؟</h2>
+      <p>باقات جاهزة بسعر أقل من لو اشتريت كل واحدة لوحدها. وتنفع هدية لحد عايز يقلّل موبايل.</p>
+    </div>
+    <div class="bundles" id="bundleGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LIFESTYLE ============ -->
+<section class="sec sec-oat" id="life">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">IN YOUR DAY</p>
+      <h2>يومك، على الورق</h2>
+      <p>في المترو، مع القهوة، أول الصبح، أو على المكتب. صغيرة تتشال في الجيب، وجاهزة في أي وقت.</p>
+    </div>
+    <div class="life-grid">
+      <figure class="life tall reveal"><img loading="lazy" src="img/life-metro.jpg" data-fallback="notebook:char" alt="شاب بيكتب في نوتة Unplug Daily في المترو"><figcaption>في المترو</figcaption></figure>
+      <figure class="life reveal"><img loading="lazy" src="img/life-cafe.jpg" data-fallback="notebook:oat" alt="إيد بتكتب في نوتة أوف وايت جنب كابتشينو"><figcaption>مع القهوة</figcaption></figure>
+      <figure class="life reveal"><img loading="lazy" src="img/life-morning.jpg" data-fallback="oddha:oat" alt="نوتة عُدّها جنب كوباية شاي بالنعناع الصبح"><figcaption>أول الصبح</figcaption></figure>
+      <figure class="life reveal"><img loading="lazy" src="img/life-sudoku.jpg" data-fallback="sudoku:char" alt="حد بيحل سودوكو الجيب بالقلم الرصاص في البلكونة"><figcaption>في البلكونة</figcaption></figure>
+      <figure class="life reveal"><img loading="lazy" src="img/life-desk.jpg" data-fallback="strip:oat" alt="نوتة Daily Strip على مكتب جنب لابتوب مقفول"><figcaption>على المكتب</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMERA ROLL ============ -->
+<section class="sec" id="roll" hidden>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">FROM THE CAMERA ROLL</p>
+      <h2>صفحات اتكتبت فعلًا</h2>
+      <p>شخبطة، وشطب، وكتابة بخط الإيد. كده الورق بيبقى بتاعك.</p>
+    </div>
+  </div>
+  <div class="roll" id="rollTrack">
+    <figure class="shot"><img loading="lazy" src="img/roll-gratitude.jpg" data-roll alt="صفحة من عُدّها مكتوب فيها نعم بخط الإيد"><figcaption>عُدّها · صبح الخميس</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/roll-lined.jpg" data-roll alt="نوتة مسطرة مكتوب فيها ملاحظات بخط الإيد في كافيه"><figcaption>المسطرة · في الكافيه</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/roll-dotted.jpg" data-roll alt="نوتة منقطة فيها خطة الأسبوع مرسومة بالإيد"><figcaption>المنقطة · خطة الأسبوع</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/roll-sudoku.jpg" data-roll alt="بازل سودوكو محلول نصها بالقلم الرصاص"><figcaption>سودوكو · بازل ٠٠١</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/roll-strip.jpg" data-roll alt="ورقة مهام اليوم متعلم على أغلبها"><figcaption>نوتة اليوم · الشغل</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/roll-street.jpg" data-roll alt="إيد ماسكة نوتة فحمي في الشارع"><figcaption>في الطريق للبيت</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="sec sec-ink" id="story">
+  <div class="wrap story">
+    <div class="reveal">
+      <p class="eyebrow">WHY UNPLUG</p>
+      <h2>الموبايل بياخد يومك حتة حتة.<br>إحنا بنرجّعلك حتة منه.</h2>
+      <p class="lead">Unplug Daily بدأت من فكرة بسيطة: كام دقيقة كل يوم من غير شاشة. تكتب فكرة، تحل بازل، أو تحمد ربنا على ٣ نعم. ورق هادي، تصميمه بسيط، ويتشال في الجيب.</p>
+    </div>
+    <ul class="pillars reveal">
+      <li><b>0%</b><span>إشعارات</span></li>
+      <li><b>∞</b><span>بطارية</span></li>
+      <li><b>9×14</b><span>تتشال في الجيب</span></li>
+    </ul>
+    <blockquote class="quote reveal">
+      <p>العلمُ صيدٌ والكتابةُ قيدُهُ<br>قيِّدْ صُيودَكَ بالحبالِ الواثقةْ</p>
+      <cite>— الإمام الشافعي</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ HOW TO ORDER ============ -->
+<section class="sec" id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">HOW TO ORDER</p>
+      <h2>تطلب إزاي؟</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>01</span><h3>اختار</h3><p>المنتج واللون، وضيفه للسلة. تقدر تضيف أكتر من حاجة.</p></li>
+      <li class="reveal"><span>02</span><h3>ابعت على واتساب</h3><p>زرار واحد بيبعتلنا طلبك جاهز. تكمّل الاسم والعنوان، وإحنا نأكد معاك.</p></li>
+      <li class="reveal"><span>03</span><h3>استلم وادفع</h3><p>بنوصّل لكل محافظات مصر، وبتدفع كاش لما الطلب يوصلك.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="sec sec-tight" id="insta">
+  <div class="wrap">
+    <div class="ig-head reveal">
+      <div>
+        <p class="eyebrow">ON INSTAGRAM</p>
+        <h2>سودوكو كل أسبوع، وورا الكواليس.</h2>
+        <p>بازل جديدة كل خميس تحلّها على الورق، وكواليس الطباعة والتغليف.</p>
+      </div>
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener" class="btn btn-ink">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+        <span dir="ltr">@unplugdaily.paper</span>
+      </a>
+    </div>
+    <div class="ig-grid reveal">
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/p13.jpg" alt="بوست: وصل الموبايل الجديد، نوتة اليوم"></a>
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/p01.jpg" alt="بوست: اقفل الموبايل، وافتح الورقة. المنتجات الأربعة"></a>
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/p08.jpg" alt="بوست: سودوكو الأسبوع"></a>
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/p02.jpg" alt="بوست: سودوكو الجيب، ١٠٠ بازل"></a>
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/p03.jpg" alt="بوست: أول إشعار تشوفه الصبح، نوتة عُدّها"></a>
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><img loading="lazy" src="img/ig/p05.jpg" alt="بوست: غلاف نوتة عُدّها"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec sec-oat" id="faq">
+  <div class="wrap narrow">
+    <div class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>أسئلة بتتسأل كتير</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal" id="faqPre" hidden><summary>المنتجات موجودة دلوقتي؟</summary><p>أول دفعة بتتطبع دلوقتي. لو حجزت نسختك على واتساب، بنأكد معاك ونبعتلك الطلب أول ما الدفعة تخلص، وبتدفع لما يوصلك بس.</p></details>
+      <details class="reveal"><summary>بتوصّلوا فين؟</summary><p>لكل محافظات مصر.</p></details>
+      <details class="reveal"><summary>الدفع إزاي؟</summary><p>كاش عند الاستلام، ومش هتدفع ولا جنيه قبل ما الطلب يوصلك. ولو مريحك أكتر تدفع فودافون كاش، قولّنا على واتساب ونبعتلك الرقم.</p></details>
+      <details class="reveal"><summary>الشحن بكام وبياخد قد إيه؟</summary><p>بيفرق حسب محافظتك. لما تبعتلنا الطلب على واتساب، بنقولك مصاريف الشحن والمدة قبل ما نأكد.</p></details>
+      <details class="reveal"><summary>إيه الفرق بين المنقطة والمسطرة والسادة؟</summary><p>المنقطة فيها نقطة كل ٥ مم، وتنفع للكتابة والتخطيط والجداول. المسطرة فيها سطر كل ٦ مم، للكتابة اليومية. والسادة فاضية خالص، للرسم والأفكار. والغلاف واحد للتلاتة.</p></details>
+      <details class="reveal"><summary>ينفع أطلب أكتر من حاجة في طلب واحد؟</summary><p>أيوه. ضيف كل اللي عايزه للسلة، وابعت الطلب كله في رسالة واحدة.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a href="#top" class="brand light"><svg class="mark" viewBox="18 0 68 89"><use href="#mark"/></svg><span class="word">UNPLUG<small>DAILY</small></span></a>
+      <p>Log off. Write on.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://instagram.com/unplugdaily.paper" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@unplugdaily.paper</a>
+      <a href="#" class="wa-link" data-wa="أهلاً Unplug Daily 👋"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>واتساب</a>
+    </div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Unplug Daily</p>
+</footer>
+
+<!-- floating WhatsApp -->
+<a href="#" class="wa-float wa-link" data-wa="أهلاً Unplug Daily 👋" aria-label="كلمنا على واتساب"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
+
+<!-- ============ PRODUCT MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" data-close aria-label="قفل">×</button>
+    <div class="m-view">
+      <div class="m-tabs">
+        <button class="on" data-tab="cover">الغلاف</button>
+        <button data-tab="book">قلّب جوه</button>
+      </div>
+      <div class="stage" id="stage"></div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <div class="m-info">
+      <p class="eyebrow" id="mEn"></p>
+      <h3 id="mTitle"></h3>
+      <p class="m-desc" id="mDesc"></p>
+      <ul class="specs" id="mSpecs"></ul>
+      <div class="opt" id="optType"></div>
+      <div class="opt" id="optColor"></div>
+      <div class="buy">
+        <div class="qty"><button data-q="-1" aria-label="أقل">−</button><span id="qty">1</span><button data-q="1" aria-label="أكتر">+</button></div>
+        <div class="price" id="mPrice"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ink full" id="addBag">ضيف للسلة <span class="btn-price" id="addPrice"></span></button>
+        <a href="#" class="btn btn-wa full" id="buyNow"><svg viewBox="0 0 24 24"><use href="#wa"/></svg><span class="long">اطلبه دلوقتي على واتساب</span><span class="short">اطلب واتساب</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BAG DRAWER ============ -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="modal-bg" data-close-bag></div>
+  <div class="drawer-card">
+    <div class="d-head"><h3>السلة</h3><button class="x" data-close-bag aria-label="قفل">×</button></div>
+    <ul class="bag-list" id="bagList"></ul>
+    <div class="d-foot">
+      <div class="total"><span>الإجمالي</span><b id="bagTotal">0 ج.م</b></div>
+      <p class="muted">+ الشحن حسب المحافظة · كاش عند الاستلام أو فودافون كاش</p>
+      <a href="#" class="btn btn-wa full" id="checkout"><svg viewBox="0 0 24 24"><use href="#wa"/></svg>ابعت الطلب على واتساب</a>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs><g id="mark"><path d="M18.5 16H33.5V58A15.5 15.5 0 0 0 64.5 58V52H79.5V58A30.5 30.5 0 0 1 18.5 58Z"/><rect x="66.5" y="0" width="11" height="18"/><rect x="59" y="16" width="26" height="18" rx="3.5"/><rect x="64" y="34" width="4.6" height="9"/><rect x="75.4" y="34" width="4.6" height="9"/></g></defs>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2Z"/></symbol>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
