@@ -49,11 +49,11 @@ const PRODUCTS = [
 
 // bundles: items are product ids; price is the bundle price (the full price is calculated)
 const BUNDLES = [
-  { id: 'morning', name: 'باقة الصبح', en: 'THE MORNING SET', items: ['oddha', 'notebook'], price: 99,
+  { id: 'morning', name: 'باقة الصبح', en: 'THE MORNING SET', items: ['oddha', 'notebook'], price: 89,
     note: 'عُدّها لأول الصبح، ونوتة الجيب لباقي اليوم.' },
-  { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 299, tag: 'أحسن هدية',
+  { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 269, tag: 'أحسن هدية',
     note: 'الأربعة مع بعض، في طلب واحد. هدية كاملة لحد عايز يقلّل موبايل.' },
-  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 199,
+  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 179,
     note: 'التودو ليست لمهام الشغل، وسودوكو للبريك من غير موبايل.' },
 ];
 
