@@ -39,7 +39,7 @@ const PRODUCTS = [
     pages: () => ['img/su-p1.jpg', 'img/su-p2.jpg', 'img/su-p3.jpg', 'img/su-p4.jpg', 'img/su-p103.jpg', 'img/su-p116.jpg'],
   },
   {
-    id: 'strip', name: 'تودو ليست', en: 'DAILY TO-DO · 60 SHEETS', tag: 'مهام يومك', price: 80,
+    id: 'strip', name: 'تودو ليست', en: 'DAILY TO-DO · 60 SHEETS', tag: 'مهام يومك', price: 45,
     desc: 'نوتة مهام طولية لليوم: التاريخ، أهم ٣ حاجات، المهام، ومساحة تكتب فيها أي فكرة. ورقة لكل يوم، تقطعها وتبدأ من جديد.',
     specs: ['9 × 21 سم', '60 ورقة', 'سلك من فوق', 'ضهر كرتون'],
     book: false, aspect: 90 / 210, thick: .09, bind: 'top',
@@ -53,7 +53,7 @@ const BUNDLES = [
     note: 'عُدّها لأول الصبح، ونوتة الجيب لباقي اليوم.' },
   { id: 'full', name: 'الباقة الكاملة', en: 'THE FULL KIT', items: ['notebook', 'oddha', 'sudoku', 'strip'], price: 269, tag: 'أحسن هدية',
     note: 'الأربعة مع بعض، في طلب واحد. هدية كاملة لحد عايز يقلّل موبايل.' },
-  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 179,
+  { id: 'focus', name: 'باقة التركيز', en: 'THE FOCUS SET', items: ['strip', 'sudoku'], price: 165,
     note: 'التودو ليست لمهام الشغل، وسودوكو للبريك من غير موبايل.' },
 ];
 
