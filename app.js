@@ -39,9 +39,9 @@ const PRODUCTS = [
     pages: () => ['img/su-p1.jpg', 'img/su-p2.jpg', 'img/su-p3.jpg', 'img/su-p4.jpg', 'img/su-p103.jpg', 'img/su-p116.jpg'],
   },
   {
-    id: 'strip', name: 'تودو ليست', en: 'DAILY TO-DO · 60 SHEETS', tag: 'مهام يومك', price: 45,
+    id: 'strip', name: 'تودو ليست', en: 'DAILY TO-DO · 30 SHEETS', tag: 'مهام يومك', price: 45,
     desc: 'نوتة مهام طولية لليوم: التاريخ، أهم ٣ حاجات، المهام، ومساحة تكتب فيها أي فكرة. ورقة لكل يوم، تقطعها وتبدأ من جديد.',
-    specs: ['9 × 21 سم', '60 ورقة', 'سلك من فوق', 'ضهر كرتون'],
+    specs: ['9 × 21 سم', '30 ورقة', 'سلك من فوق', 'ضهر كرتون'],
     book: false, aspect: 90 / 210, thick: .09, bind: 'top',
     front: c => `img/st-front-${c}.jpg`, back: c => `img/st-back-${c}.jpg`, sheet: 'img/st-sheet.jpg',
   },
@@ -231,7 +231,7 @@ function renderStage() {
   if (state.tab === 'cover') { buildViewer(st, p); return; }
   if (p.book === false) {
     st.innerHTML = `<div class="cover-view strip"><img src="${p.sheet}" alt="ورقة ${p.name} من جوه"><img src="${p.front(state.color)}" alt="وش ${p.name}"></div>`;
-    $('#hint').textContent = 'الورقة من جوه: 60 ورقة زي دي';
+    $('#hint').textContent = 'الورقة من جوه: 30 ورقة زي دي';
     return;
   }
   buildBook(st, p);
