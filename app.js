@@ -16,7 +16,7 @@ const PRODUCTS = [
   {
     id: 'notebook', name: 'نوتة الجيب', en: 'POCKET NOTEBOOK', tag: '٣ أنواع', price: 50,
     desc: 'نوتة صغيرة تتشال في الجيب. الغلاف واحد، ومن جوه تختار: منقطة، مسطرة، أو سادة. وعلى ضهرها بيت الإمام الشافعي.',
-    specs: ['48 صفحة'],
+    specs: ['48 صفحة', 'زوايا مدورة'],
     types: [{ k: 'dotted', n: 'منقطة' }, { k: 'lined', n: 'مسطرة' }, { k: 'plain', n: 'سادة' }],
     dir: 'ltr', aspect: 90 / 140, thick: .05, bind: 'left',
     front: c => `img/nb-front-${c}.jpg`, back: c => `img/nb-back-${c}.jpg`,
@@ -25,7 +25,7 @@ const PRODUCTS = [
   {
     id: 'oddha', name: 'عُدّها', en: 'GRATITUDE JOURNAL', tag: 'جديد', price: 70,
     desc: 'نوتة الامتنان للصبح. كل يوم، قبل ما تفتح الموبايل، تكتب ٣ نعم تحمد ربنا عليها. ٣١ صبح، وفي الآخر سبحة تعدّ فيها نعم الشهر كله.',
-    specs: ['36 صفحة', '31 صباح'],
+    specs: ['36 صفحة', '31 صباح', 'زوايا مدورة'],
     dir: 'rtl', aspect: 90 / 140, thick: .045, bind: 'right',
     front: c => `img/od-front-${c}.jpg`, back: c => `img/od-back-${c}.jpg`,
     pages: () => ['img/od-p1.jpg', 'img/od-p2.jpg', 'img/od-p3.jpg', 'img/od-p3.jpg', 'img/od-p35.jpg', 'img/od-p36.jpg'],
@@ -33,7 +33,7 @@ const PRODUCTS = [
   {
     id: 'sudoku', name: 'سودوكو الجيب', en: 'POCKET SUDOKU · VOL. 01', tag: '100 بازل', price: 150,
     desc: '١٠٠ بازل على ٣ مستويات، من التسخين للتركيز العميق، والحلول في الآخر. بازل واحدة مع فنجان قهوة، والموبايل في أوضة تانية.',
-    specs: ['116 صفحة', '3 مستويات', 'الحلول في الآخر'],
+    specs: ['116 صفحة', '3 مستويات', 'الحلول في الآخر', 'زوايا مدورة'],
     dir: 'ltr', aspect: 105 / 148, thick: .08, bind: 'left',
     front: c => `img/su-front-${c}.jpg`, back: c => `img/su-back-${c}.jpg`,
     pages: () => ['img/su-p1.jpg', 'img/su-p2.jpg', 'img/su-p3.jpg', 'img/su-p4.jpg', 'img/su-p103.jpg', 'img/su-p116.jpg'],
