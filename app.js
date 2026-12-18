@@ -20,7 +20,7 @@ const PRODUCTS = [
     types: [{ k: 'dotted', n: 'منقطة' }, { k: 'lined', n: 'مسطرة' }, { k: 'plain', n: 'سادة' }],
     dir: 'ltr', aspect: 90 / 140, thick: .05, bind: 'left',
     front: c => `img/nb-front-${c}.jpg`, back: c => `img/nb-back-${c}.jpg`,
-    pages: (c, t) => [`img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}-last.jpg`],
+    pages: (c, t) => [`img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`, `img/nb-${t}.jpg`],
   },
   {
     id: 'oddha', name: 'عُدّها', en: 'GRATITUDE JOURNAL', tag: 'جديد', price: 70,
