@@ -16,7 +16,7 @@ const PRODUCTS = [
   {
     id: 'notebook', name: 'نوتة الجيب', en: 'POCKET NOTEBOOK', tag: '٣ أنواع', price: 50,
     desc: 'نوتة صغيرة تتشال في الجيب. الغلاف واحد، ومن جوه تختار: منقطة، مسطرة، أو سادة. وعلى ضهرها بيت الإمام الشافعي.',
-    specs: ['48 صفحة', 'زوايا مدورة', 'غلاف مط'],
+    specs: ['48 صفحة'],
     types: [{ k: 'dotted', n: 'منقطة' }, { k: 'lined', n: 'مسطرة' }, { k: 'plain', n: 'سادة' }],
     dir: 'ltr', aspect: 90 / 140, thick: .05, bind: 'left',
     front: c => `img/nb-front-${c}.jpg`, back: c => `img/nb-back-${c}.jpg`,
@@ -41,7 +41,7 @@ const PRODUCTS = [
   {
     id: 'strip', name: 'تودو ليست', en: 'DAILY TO-DO · 30 SHEETS', tag: 'مهام يومك', price: 45,
     desc: 'نوتة مهام طولية لليوم: التاريخ، أهم ٣ حاجات، المهام، ومساحة تكتب فيها أي فكرة. ورقة لكل يوم، تقطعها وتبدأ من جديد.',
-    specs: ['30 ورقة', 'سلك من فوق', 'ضهر كرتون'],
+    specs: ['30 ورقة', 'سلك من فوق'],
     book: false, aspect: 90 / 210, thick: .09, bind: 'top',
     front: c => `img/st-front-${c}.jpg`, back: c => `img/st-back-${c}.jpg`, sheet: 'img/st-sheet.jpg',
   },
